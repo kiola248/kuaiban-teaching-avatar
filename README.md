@@ -10,3 +10,31 @@
 - [正侧面关键帧](results/front-side-review.jpg) · [长句验收数据](results/validation.json)
 
 后三个口型视频仅展示前 15.12 秒，长句验收记录对应完整 29.53 秒测试。权重和第三方模型未随包分发。教学音色与素材用于课程成果展示。
+
+## 效果预览
+
+### 三维高斯重建与快板动作
+
+融合人物静态预览，以及 V4 到 V5 的握持与击板动作对比。动图为局部节选。
+
+![融合人物静态预览](results/team2-static.png)
+
+![快板握持与击板动作对比](results/grip-preview.gif)
+
+[握持修正关键帧](results/grip-frame.png) · [关键片段视频](results/grip-v4-v5.mp4) · [58.2 秒动作底稿](results/body-prop-v5-58s.mp4)
+
+### 语音驱动口型
+
+每段动图左侧为上一版，右侧为优化版。正面看闭唇的渐进收拢，侧面看唇部轮廓。动图不含声音，完整前段演示可看下方视频。
+
+**正面**
+
+![正面口型前后对比](results/lips-front-preview.gif)
+
+**约 65° 侧面**
+
+![侧面口型前后对比](results/lips-side-preview.gif)
+
+![正侧面验收关键帧](results/front-side-review.jpg)
+
+[正面视频](results/lips-front.mp4) · [侧面视频](results/lips-side.mp4) · [长句验收记录](results/validation.json)
