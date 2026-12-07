@@ -1,0 +1,159 @@
+{
+  "saved_at": "2026-11-22T11:26:16.104233+08:00",
+  "stage": "29.53秒回答正侧面复查与口型过渡优化",
+  "artifact_root_sftp": "/public/undergraduate/group3/ty1/reconstruction_20261115/speech_kb_multiview/",
+  "preserved_frames": 739,
+  "sync_thirds_frames": {
+    "reference_crop": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0,
+        0
+      ]
+    },
+    "alternate_crop": {
+      "before": [
+        0,
+        0,
+        0
+      ],
+      "after": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "overall_lag_frames": {
+    "reference_crop": [
+      0,
+      0
+    ],
+    "alternate_crop": [
+      0,
+      0
+    ]
+  },
+  "metrics": {
+    "closure": [
+      {
+        "before_s": 5.32,
+        "after_s": 5.32,
+        "before": 0.0042006532040303095,
+        "after": 0.0034804969297067747
+      },
+      {
+        "before_s": 5.52,
+        "after_s": 5.52,
+        "before": 0.004075276687193737,
+        "after": 0.003356596074623806
+      },
+      {
+        "before_s": 7.68,
+        "after_s": 7.68,
+        "before": 0.007749960347532849,
+        "after": 0.00806945201095503
+      },
+      {
+        "before_s": 20.4,
+        "after_s": 20.4,
+        "before": 0.003627823960128914,
+        "after": 0.003830390250297516
+      },
+      {
+        "before_s": 23.92,
+        "after_s": 23.92,
+        "before": 0.003898492582314883,
+        "after": 0.003198917929978521
+      },
+      {
+        "before_s": 24.12,
+        "after_s": 24.12,
+        "before": 0.003163487172005431,
+        "after": 0.003892394897834463
+      },
+      {
+        "before_s": 25.6,
+        "after_s": 25.6,
+        "before": 0.002215797784473918,
+        "after": 0.0030376128850654427
+      },
+      {
+        "before_s": 28.04,
+        "after_s": 28.04,
+        "before": 0.003554226340109964,
+        "after": 0.004612087903219387
+      }
+    ],
+    "round_width": [
+      {
+        "before_s": 21.32,
+        "after_s": 21.32,
+        "before": 0.6683029340370511,
+        "after": 0.6679425355158807
+      },
+      {
+        "before_s": 22.72,
+        "after_s": 22.72,
+        "before": 0.6478499297543808,
+        "after": 0.649813784558432
+      },
+      {
+        "before_s": 26.84,
+        "after_s": 26.84,
+        "before": 0.6124225517409924,
+        "after": 0.6176820852739427
+      },
+      {
+        "before_s": 28.84,
+        "after_s": 28.84,
+        "before": 0.6603740504804765,
+        "after": 0.6623712628685164
+      }
+    ],
+    "round_aspect": [
+      {
+        "before_s": 21.32,
+        "after_s": 21.32,
+        "before": 0.6662487652136315,
+        "after": 0.6603312968517214
+      },
+      {
+        "before_s": 22.72,
+        "after_s": 22.72,
+        "before": 0.5266558217976607,
+        "after": 0.5230177628093384
+      },
+      {
+        "before_s": 26.84,
+        "after_s": 26.84,
+        "before": 0.6653885976193461,
+        "after": 0.6609275909941705
+      },
+      {
+        "before_s": 28.84,
+        "after_s": 28.84,
+        "before": 0.6945150594528555,
+        "after": 0.6848195970034014
+      }
+    ]
+  },
+  "delay_transition_18_72_to_20_08": [
+    {
+      "added_motion_max_step_mm": 11.304177284240723,
+      "added_motion_max_second_difference_mm": 17.030126571655273
+    },
+    {
+      "added_motion_max_step_mm": 11.304177284240723,
+      "added_motion_max_second_difference_mm": 17.030126571655273
+    }
+  ],
+  "side_view_degrees": 65,
+  "timing_decision": "试验延长过渡后峰值帧间变化增大，最终沿用上一轮18.8至20秒的一帧补偿曲线。",
+  "note": "候选时刻来自画面唇形特征，未逐音素对齐；末段前后均使用延时后的相同播放时刻。对比视频为同一播放时间。"
+}
