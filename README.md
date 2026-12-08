@@ -2,6 +2,7 @@
 
 课程项目，覆盖三维高斯重建与快板动作、克隆语音和检索增强问答。现阶段已验证离线样例与独立问答，实时语音、问答和动作的完整联调尚待验证。
 
+- [板上有声 · 快板数字人课堂](kuaiban-teacher/README.md)（整合网页源码、启动说明与界面截图）
 - [三维重建技术与尝试过程](reconstruction/TECHNICAL-NOTES.md)
 - [语音联调交付包](packages/voice-round1.zip)（含参考音频、样例 WAV 和配套文档）
 - [RAG 知识库交付包](packages/rag-knowledge-base.zip)（已剔除带密钥的本地配置与缓存；按包内示例配置，默认可使用摘录模式）

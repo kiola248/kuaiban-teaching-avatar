@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "media": {
+    "hands.mp4": "hands.mp4",
+    "comparison.mp4": "comparison.mp4",
+    "slow.mp4": "slow.mp4",
+    "poster.png": "poster.png",
+    "voice.wav": "voice.wav"
+  },
+  "actions": [
+    {
+      "id": "hands_demo",
+      "title": "手部动作近景",
+      "description": "58.2 秒同步手部对比，观察手腕与手指配合。",
+      "url": "/media/hands.mp4",
+      "poster": "/media/poster.png"
+    },
+    {
+      "id": "full_demo",
+      "title": "原片与重建对照",
+      "description": "原片、V4 与 V5 的动作对照，用于观察重建差异。",
+      "url": "/media/comparison.mp4",
+      "poster": "/media/poster.png"
+    },
+    {
+      "id": "slow_demo",
+      "title": "关键动作慢放",
+      "description": "V4 与 V5 关键片段半速展示，便于逐步观察。",
+      "url": "/media/slow.mp4",
+      "poster": "/media/poster.png"
+    }
+  ]
+}

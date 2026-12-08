@@ -1,0 +1,8 @@
+node_modules/
+frontend/dist/
+__pycache__/
+.venv/
+.env
+runtime/
+test-results/
+playwright-report/
