@@ -90,20 +90,27 @@ class TeachingAPITest(unittest.TestCase):
   response=one.test_client().get('/api/unknown')
   self.assertEqual(response.status_code,404);self.assertTrue(response.is_json)
   self.assertIn('X-Request-ID',response.headers);self.assertEqual(response.headers['Cache-Control'],'no-store')
- def test_model_wait_does_not_block_health(self):
-  import threading
+ def test_local_only_even_if_legacy_flag_enabled(self):
   from backend.adapters.knowledge import local_modules
-  _,clients=local_modules();entered=threading.Event();release=threading.Event()
-  def slow_model(messages):
-   entered.set();release.wait(4);return ('已有资料讲解',{})
-  with patch('backend.config.KNOWLEDGE_USE_MODEL',True),patch.object(clients.DeepSeekClient,'available',return_value=True),patch.object(clients.DeepSeekClient,'chat',side_effect=slow_model):
-   from concurrent.futures import ThreadPoolExecutor
-   with ThreadPoolExecutor(max_workers=2) as pool:
-    pending=pool.submit(lambda:app.test_client().post('/api/teaching/ask',json={"question":"小板结构"}))
-    try:
-     self.assertTrue(entered.wait(2))
-     health=pool.submit(lambda:app.test_client().get('/api/health')).result(timeout=1)
-     self.assertEqual(health.status_code,200)
-    finally:release.set()
-    self.assertEqual(pending.result(timeout=2).status_code,200)
+  _,clients=local_modules()
+  with patch('backend.config.KNOWLEDGE_USE_MODEL',True),patch.object(clients.DeepSeekClient,'chat') as chat:
+   for q in ['小板有几片？','小板一共有多少块竹板？','节子有几块？','请用通俗易懂的语言告诉我，小板是由几片竹板组成的？']:
+    result=self.client.post('/api/teaching/ask',json={'question':q}).get_json()
+    self.assertIn('五片',result['answer'])
+   chat.assert_not_called()
+   health=self.client.get('/api/health')
+   self.assertEqual(health.status_code,200)
+   self.assertFalse(health.get_json()['knowledge_status']['model_available'])
+ def test_board_followup(self):
+  result=self.client.post('/api/teaching/ask',json={'question':'大板呢？','history':['节子有几块？']}).get_json()
+  self.assertTrue(result['inherited'])
+  self.assertIn('两片',result['answer'])
+ def test_pending_questions(self):
+  from backend.adapters.knowledge import local_modules
+  for item in local_modules()[0].load_knowledge():
+   if item['source_status']=='pending':
+    for question in item.get('questions',[]):
+     result=self.client.post('/api/teaching/ask',json={'question':question}).get_json()
+     self.assertTrue(result['boundary'],question)
+     self.assertFalse(result['sources'])
 if __name__=='__main__': unittest.main()

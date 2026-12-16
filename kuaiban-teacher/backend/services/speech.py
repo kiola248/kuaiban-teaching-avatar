@@ -4,6 +4,10 @@ from backend import config
 from backend.adapters.voxcpm2 import synthesize
 
 def generate_speech(text):
+    from backend.services.recordings import match
+    recorded = match(text)
+    if recorded:
+        return {"provider":"recording", "audio_url":recorded[1]["audio_url"], "face_status":"not_connected"}
     if not config.VOXCPM2_API_URL:
         return {"provider":"browser", "audio_url":None, "face_status":"not_connected"}
     audio, mime = synthesize(config.VOXCPM2_API_URL, text, config.REFERENCE_AUDIO)

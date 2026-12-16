@@ -1,6 +1,8 @@
 # 板上有声 · 快板数字人课堂
 
 React + TypeScript + Vite 前端，Flask 后端。仓库随附动作视频、封面和克隆音色试听，后端按媒体白名单提供播放。
+- [60 秒课堂实机演示](../results/classroom-demo-60s.mp4)
+- [运行时语音与口型联调](PHASE1.md)
 
 ## 启动
 

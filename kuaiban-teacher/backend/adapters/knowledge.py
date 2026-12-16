@@ -36,7 +36,7 @@ def local_status():
             "approved":sum(item.get("source_status") == "approved" for item in items),
             "pending":sum(item.get("source_status") == "pending" for item in items),
             "retrieval":"bm25", "tokenizer":core.tokenizer_mode(),
-            "model_available":config.KNOWLEDGE_USE_MODEL and client_module.DeepSeekClient(core.load_config()).available(),
+            "model_available":False,
         }
 
 def normalize_source(source):
@@ -76,29 +76,26 @@ def ask_local(question, audience, history=None):
         if stamp != _index_stamp:
             core.save_index()
             _index_stamp = stamp
-        client = client_module.DeepSeekClient(core.load_config())
-        result = core.ask(question, scenario="education", audience=audience,
-                          **MODE_SETTINGS[audience], generator=None, dense=False, history=history)
-        hits = [hit for hit in result["hits"] if hit["item"].get("source_status") == "approved"]
+        from backend.adapters.local_match import resolve
+        items = core.load_knowledge()
+        query, target, inherited, count = resolve(question, history, items)
+        result = core.ask(query, scenario="education", audience=audience,
+                          **MODE_SETTINGS[audience], generator=None, dense=False) if query else {}
+        hits = [h for h in result.get("hits", []) if h["item"]["source_status"] == "approved"
+                and (not target or h["item"]["id"] == target)][:1]
+        if target and not hits:
+            hits = [{"item": item} for item in items
+                    if item["id"] == target and item["source_status"] == "approved"]
     boundary = not hits
-    text = ""
     mode = "extractive"
-    notice = ""
-    if hits and config.KNOWLEDGE_USE_MODEL and client.available():
-        try:
-            generated, _usage = client.chat(result["messages"])
-            text = core.strip_followup(generated).strip()
-            if text:
-                mode = "model"
-        except Exception:
-            notice = "模型暂时不可用，当前按已审核资料摘录。"
-    if mode == "extractive":
-        text = core.strip_followup(core.fallback_answer(hits, audience)).replace(core.DEMO_NOTE, "").strip()
-        hits = hits[:2]
+    notice = "仅使用本地已审核资料。" if config.KNOWLEDGE_USE_MODEL else ""
+    text = core.strip_followup(core.fallback_answer(hits, audience)).replace(core.DEMO_NOTE, "").strip()
+    if hits and count:
+        text = count + text
     return {
         "answer":text, "sources":[source_for_hit(hit) for hit in hits],
-        "action_ids":result.get("action_ids") or [], "provider":"knowledge", "mode":mode,
-        "boundary":boundary, "inherited":bool(result.get("inherited")), "notice":notice,
+        "action_ids":(result.get("action_ids") or []) if hits else [], "provider":"knowledge", "mode":mode,
+        "boundary":boundary, "inherited":inherited, "notice":notice,
     }
 
 def ask_remote(base_url, question, audience, history=None):

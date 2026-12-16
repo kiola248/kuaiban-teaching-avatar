@@ -13,5 +13,6 @@ def health():
         return jsonify(ok=False, error="项目知识库未就绪，请检查知识库目录。", media_available=available_media()),503
     return jsonify(ok=True, knowledge="knowledge", knowledge_status=knowledge_status,
         speech="voxcpm2" if config.VOXCPM2_API_URL else "browser",
+        offline=config.OFFLINE, avatar_reply=config.OFFLINE or bool(config.VOXCPM2_API_URL and config.AVATAR_RENDER_COMMAND),
         gaussian={"enabled":False,"manifest_url":config.GAUSSIAN_MANIFEST_URL or None},
         media_available=available_media())

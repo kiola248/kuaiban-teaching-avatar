@@ -1,11 +1,11 @@
 {
   "version": 1,
   "media": {
-    "hands.mp4": "hands.mp4",
-    "comparison.mp4": "comparison.mp4",
-    "slow.mp4": "slow.mp4",
-    "poster.png": "poster.png",
-    "voice.wav": "voice.wav"
+    "hands.mp4": "成员1_全长58.2秒同步手部对比.mp4",
+    "comparison.mp4": "成员1_全长原片V4V5对比.mp4",
+    "slow.mp4": "成员1_V4与V5关键片段_半速.mp4",
+    "poster.png": "成员1_视频封面.png",
+    "voice.wav": "成员3_语音克隆试听.wav"
   },
   "actions": [
     {

@@ -24,3 +24,29 @@ def media(name):
 @bp.get("/media/speech/<name>")
 def speech_file(name):
     return send_from_directory(config.ROOT / "runtime/speech", name, conditional=True)
+
+@bp.get("/media/avatar-replies/<uuid:reply_id>/<name>")
+def avatar_reply_file(reply_id, name):
+    if name not in {"audio.wav", "reply.mp4", "frames.json"}:
+        return jsonify(error="资源不存在"), 404
+    return send_from_directory(config.ROOT / "runtime/avatar-replies" / str(reply_id), name, conditional=True)
+
+@bp.get("/media/face-preview/<name>")
+def face_preview_file(name):
+    if name not in {"audio.wav", "frames.json"}:
+        return jsonify(error="资源不存在"), 404
+    return send_from_directory(config.ROOT / "runtime/face-preview", name, conditional=True)
+
+@bp.get("/api/speech/recordings")
+def list_recordings():
+    from backend.services.recordings import recordings
+    return jsonify([item for _, _, item in recordings()])
+
+
+@bp.get("/media/recordings/<name>.wav")
+def recording(name):
+    from backend.services.recordings import recordings
+    for key, path, _ in recordings():
+        if key == name:
+            return send_file(path, mimetype="audio/wav", conditional=True)
+    return jsonify(error="Recording not found"), 404

@@ -1,13 +1,27 @@
 """VoxCPM2 HTTP adapter. Reference path must be visible to the TTS server."""
 import json
+from backend import config
 from urllib.request import Request, urlopen
 
 def synthesize(base_url, text, reference_audio=""):
-    payload = {"input": text}
-    if reference_audio:
-        payload["reference_audio_path"] = reference_audio
-    request = Request(base_url + "/v1/audio/speech", data=json.dumps(payload).encode(), headers={"Content-Type":"application/json"})
-    with urlopen(request, timeout=90) as response:
+    if base_url == "ty1://node4":
+        from tools.ty1_voice_relay import synthesize_ty1
+        return synthesize_ty1(text), "audio/wav"
+    headers = {"Content-Type": "application/json"}
+    if config.VOXCPM2_PROTOCOL == "v1.1":
+        endpoint = "/api/v1/tts"
+        payload = {"text": text}
+        if config.VOICE_API_KEY:
+            headers["X-API-Key"] = config.VOICE_API_KEY
+    else:
+        endpoint = "/v1/audio/speech"
+        payload = {"input": text}
+        if config.VOXCPM2_VOICE:
+            payload.update(voice=config.VOXCPM2_VOICE, response_format="wav")
+        if reference_audio:
+            payload["reference_audio_path"] = reference_audio
+    request = Request(base_url + endpoint, data=json.dumps(payload).encode(), headers=headers)
+    with urlopen(request, timeout=180) as response:
         content_type = response.headers.get("Content-Type", "")
         audio = response.read(25 * 1024 * 1024 + 1)
     if len(audio) > 25 * 1024 * 1024:
